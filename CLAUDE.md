@@ -32,7 +32,7 @@ Project notes for Claude. Read this first; it says how things are done here and 
   (desert → trp and mlt); liveries, crew, `editorPreview` go there (`cfgVehicles_basicDefines.hpp`).
 - Compat addons `addons/*_compat/` use `skipWhenMissingDependencies = 1` and only load with their mod.
   Vehicle compats: `air_ec135`, `air_f35`, `air_typhoon`, `armored_boxer` (GTK Boxer, 3780478952),
-  `armored_leopard2a8` (3863508325), `armored_lynx` (Lynx KF41, 3865175570), `armored_ofcra`
+  `air_f35a` (F-35A, fleet_f35, 3865233262), `armored_leopard2a8` (3863508325), `armored_lynx` (Lynx KF41, 3865175570), `armored_ofcra`
   (Wolf, IFAV, Bv206, XA-300; `GAF2_MARKINGS_ON` turns the mod's national markings on).
 - Groups for compat vehicles live in the compat addon (`cfgGroups.hpp`, merged into `gaf2_units`).
 - Eden subcategory `GAF2_EdSubcat_IFV` ("IFVs", `addons/main/config.cpp`): Puma, Boxer IFV, Lynx.
@@ -52,7 +52,19 @@ Project notes for Claude. Read this first; it says how things are done here and 
     vehicles whose desert paint lacks markings (copy from the woodland texture, same UVs).
   - `TextureSources` needs `class Lynx_KF41_F : Tank_F { class TextureSources; };` and `textureList[]`
     pointing to the GAF2 livery, otherwise the mod's livery overrides `hiddenSelectionsTextures` on spawn.
-- Editor previews exist for Leopard 2A8, OFCRA vehicles, Lynx (`data/UI/*_flk.jpg`, `*_trp.jpg`).
+- **F-35A** (`air_f35a_compat`): one livery for all camos, `data/gaf2_f35a_{body,wing}_co.paa` =
+  mod textures + "35" LW roundel "01" (fuselage, body sheet row 12 ~y2950) and small German flag +
+  pale JaBoG 33 badge (outer tail faces, wing sheet x80-1500 y3066-4036). Both fuselage sides and both
+  outer tail faces share mirrored UVs (right side mirrored). The mod's "QL 035" stencils are a separate
+  non-hidden decal layer and stay. Insignia sources: `F:\Hry\Arma 3\Retextures\Elements`
+  (lw_roundel.png, germany_flag.png, LW_F35_JaBoG_33.png). **Master = the user's hand-edited PSDs**
+  `F:\Hry\Arma 3\Retextures\GAF2_F35A\gaf2_f35a_{body,wing}_co.psd`; do NOT re-run `.claude/F35A-Paint.ps1`
+  (it regenerates and overwrites them). `F35A-LiveTest.ps1` (same folder) reads the PSD composite, writes
+  the addon PAAs and `f35a_{body,wing}<N>.jpg` into the Retex.Stratis mission for live tests
+  (`F35 setObjectTexture [0/1, ...]`, new N each run because Arma caches textures by name).
+- UV mapping of an unknown (ODOL) model: `.claude/UV-Grid.ps1` puts a labelled 16x16 grid on a texture;
+  user screenshots it in-game to show where each cell lands and which faces are mirrored.
+- Editor previews exist for Leopard 2A8, OFCRA vehicles, Lynx, F-35A (only `_flk.jpg`, one livery) (`data/UI/*_flk.jpg`, `*_trp.jpg`).
 
 ## History
 - 1.2.2.5 – Lynx KF41 and Leopard 2A8 compats.

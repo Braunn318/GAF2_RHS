@@ -7,11 +7,13 @@ description: Create and configure the Eden editor preview pictures (editorPrevie
 
 Eden shows `editorPreview` (a JPG) when hovering a vehicle. Without it a compat vehicle shows the source
 mod's picture (wrong paint, no GAF2 markings). Done so far: `armored_leopard2a8_compat`,
-`armored_ofcra_compat`, `armored_lynx_compat` (pictures in `addons/<addon>/data/UI/`).
+`armored_ofcra_compat`, `armored_lynx_compat`, `air_f35a_compat` (pictures in `addons/<addon>/data/UI/`).
 
 Rules:
 - One picture per paint, not per faction: `<Class>_flk.jpg` (woodland) and `<Class>_trp.jpg` (desert).
   Multitarn uses the desert base, so it shares `_trp`. Blufor/Indfor/Opfor inherit from the same bases.
+  Addon with one livery for all camos and a single hidden base `B_GAF2_<Key>_base` (e.g. `air_f35a_compat`):
+  export only `B_GAF2_<Key>_flk` and set `editorPreview` on that one base.
 - Format: 455×256 JPEG (16:9 centre crop of the Arma screenshot), quality 90.
 - `editorPreview` goes on the hidden base classes in `addons/<addon>/cfgVehicles_basicDefines.hpp`
   (`B_GAF2_<Key>_base_Fleck` → `_flk.jpg`, `B_GAF2_<Key>_base_Tropen` → `_trp.jpg`).
