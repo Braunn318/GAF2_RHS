@@ -37,7 +37,7 @@ Only when the user asks for it.
 2. **Bump**: `BUILD` (+1) in `addons/main/script_version.hpp` unless the user names another version.
 3. **Commit** on `main`: `git add -A addons texgen.bat` (plus other changed tracked files), one commit
    summarising the changes and the version ("..., bump to 1.2.2.6"), ending with the Co-Authored-By line.
-   Do not push unless asked.
+   Push after the release build (step 4/5) succeeded, see step 7.
 4. **Build** (Arma closed):
    ```bash
    cd "F:/Hry/Arma 3/Modding/z/gaf2" && hemtt release 2>&1 | grep -v "^$" | tail -15
@@ -53,5 +53,6 @@ Only when the user asks for it.
    ```
    Expect `@gaf2/addons/gaf2_<addon>.pbo` + `.pbo.gaf2_<ver>.bisign` for the changed addons and
    `@gaf2/keys/gaf2_<ver>.bikey`.
+7. **Push** (always with a release, the user wants GitHub to match each release): `git push origin main`.
 6. **Report**: version, commit hash, zip names/size. The Steam Workshop upload (Workshop item
    2684121081) is done by the user; never upload. Remind that servers need the new `gaf2_<ver>.bikey`.
