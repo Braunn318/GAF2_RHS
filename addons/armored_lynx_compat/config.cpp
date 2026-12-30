@@ -17,3 +17,9 @@ class CfgVehicles
 
     #include "undef_const.hpp"
 };
+
+// Same structure and macros as addons\units\cfgGroups.hpp: Lynx in the Mechanized groups. (gaf2_units is in requiredAddons, so this merges into it)
+class CfgGroups
+{
+    #include "cfgGroups.hpp"
+};

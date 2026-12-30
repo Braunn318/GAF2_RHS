@@ -4,4 +4,4 @@
 // VEHICULOFIXX / VEHICULOCAMOX (... same ..., GAF2_EXTRA_<Key>)  - gunners / Eden category, see macros_local.hpp
 // editorSubcategory: EdSubcat_Planes, EdSubcat_Helicopters, HelisVanilla, PlanesVanilla ...
 
-VEHICULOBWA3(Lynx,Lynx KF41,Crew,Crew,EdSubcat_APCs,B_GAF2_Lynx_base_,MAGS_PUMA,ITMS_PUMA,WEAPS_PUMA);
+VEHICULOBWA3(Lynx,Lynx KF41,Crew,Crew,GAF2_EdSubcat_IFV,B_GAF2_Lynx_base_,MAGS_PUMA,ITMS_PUMA,WEAPS_PUMA);

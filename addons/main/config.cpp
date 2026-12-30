@@ -3,7 +3,12 @@
 //Subcategories//
 
 class CfgEditorSubcategories
-{	class ArtilleryVanilla // Category class, you point to it in editorSubcategory property
+{
+	class GAF2_EdSubcat_IFV // Puma, Boxer IFV, Lynx
+	{
+		displayName = "IFVs";
+	};
+	class ArtilleryVanilla // Category class, you point to it in editorSubcategory property
 	{
 	displayName = "Artillery (Fictional A3)"; // Name visible in the list
 	};

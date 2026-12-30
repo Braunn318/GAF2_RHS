@@ -17,6 +17,9 @@ binarize -texheaders P:\z\gaf2\addons\air_f35_compat "P:\z\gaf2\addons\air_f35_c
 ECHO Processing armored...
 binarize -texheaders P:\z\gaf2\addons\armored "P:\z\gaf2\addons\armored" *.paa
 
+ECHO Processing armored_lynx_compat...
+binarize -texheaders P:\z\gaf2\addons\armored_lynx_compat "P:\z\gaf2\addons\armored_lynx_compat" *.paa
+
 ECHO Processing avs...
 binarize -texheaders P:\z\gaf2 "P:\z\gaf2" *.paa
 
